@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<h2>Select Holiday</h2>
+
+<form method="post" action="/calculate">
+    <select name="date">
+        <option th:each="h : ${holidays}"
+                th:value="${h.date}"
+                th:text="${h.name}">
+        </option>
+    </select>
+
+    <button type="submit">Calculate</button>
+</form>
+
+<h2>History</h2>
+
+<ul>
+    <li th:each="item : ${history}">
+        <span th:text="${item.holidayName}"></span>
+        -
+        <span th:text="${item.daysUntil}"></span>
+        days
+    </li>
+</ul>
+
+</body>
+</html>
